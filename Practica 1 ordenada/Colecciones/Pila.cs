@@ -45,7 +45,7 @@ namespace Practica_1_ordenada.Colecciones
         public bool contiene(Comparable c)
         {
             foreach (Comparable e in elementos)
-                if (e.sosIgual(c)) return true;
+                if (c.sosIgual(e)) return true; //Prestar mucha atencion al detalle de como esta la estrategia porque tengo 2 objetos pero solo uno establesco la estrategia por eso tengo que fijarme en el objeto que tiene la estrategia para comparar
             return false;
         }
     }
