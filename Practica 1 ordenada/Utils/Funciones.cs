@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 namespace Practica_1_ordenada.Utils
 {
 
-    public static class Funciones
+    public static class Funciones 
     {
         private static Random azar = new Random();
 
@@ -37,13 +37,26 @@ namespace Practica_1_ordenada.Utils
 
         public static void informar(Coleccionable c)
         {
+            Console.WriteLine("Cantidad: " + c.cuantos());
+
+            Console.WriteLine("Mínimo: ");
+            Console.WriteLine(c.minimo());
+
+            Console.WriteLine("Máximo: ");
+            Console.WriteLine(c.maximo());
+
+            /*
+
+
+
+
             Console.WriteLine("Cantidad: " + c.cuantos());                     // CANTIDAD DE ELEMENTOS
             Console.WriteLine("Dni del minimo: ");
             Console.WriteLine(((Alumno)c.minimo()).getDNI());    // MÍNIMO 
             Console.WriteLine("DNI del Maximo: ");
             Console.WriteLine(((Alumno)c.maximo()).getDNI());    // Maximo
 
-
+            */
 
 
             /*// BUSCAR UN ELEMENTO EN LA COLECCIÓN deberia ser mas automatico  solo  busca dni
@@ -61,6 +74,8 @@ namespace Practica_1_ordenada.Utils
             }
             */
 
+
+            /* Para el ejercicio 9 de la practica 2 comento este segmento  
             Console.WriteLine("Buscar por: 1-DNI  2-Legajo  3-Nombre  4-Promedio");
             int opcion = int.Parse(Console.ReadLine());
 
@@ -72,13 +87,13 @@ namespace Practica_1_ordenada.Utils
                     int dni = int.Parse(Console.ReadLine());
                     buscado = new Alumno("", dni, 0, 0);
                     Console.WriteLine("Comparando " + ((Alumno)buscado).getDNI());
-                   ((Alumno)buscado).setEstrategia(new CompararPorDNI());
+                    ((Alumno)buscado).setEstrategia(new CompararPorDNI());
                     break;
 
                 case 2: // Legajo
                     Console.Write("Ingrese Legajo: ");
                     int legajo = int.Parse(Console.ReadLine());
-                    buscado = new Alumno("",  0, legajo, 0);
+                    buscado = new Alumno("", 0, legajo, 0);
                     ((Alumno)buscado).setEstrategia(new CompararPorLegajo());
                     break;
 
@@ -99,6 +114,8 @@ namespace Practica_1_ordenada.Utils
                 default:
                     return;
             }
+
+
             // BUSCAR UN ELEMENTO EN LA COLECCIÓN usando la estrategia seleccionada pero .....
             if (c.contiene(buscado))
             {
@@ -108,16 +125,72 @@ namespace Practica_1_ordenada.Utils
             {
                 Console.WriteLine("No está en la colección");
             }
+            */
+
+        }
+
+        public static void informarIterador(Iterable i)
+        {
+            Iterador iter = i.crearIterador();
+            Console.WriteLine("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
+
+            while (iter.fin())
+            {
+                Alumno a = (Alumno)iter.actual();
+                Console.WriteLine("Nombre: " + a.getNombre() + ", DNI: " + a.getDNI() + ", Legajo: " + a.getLegajo() + ", Promedio: " + a.getPromedio());
+                iter.siguiente();
+            }
+
+            return;
+
+        }
+
+        //Practica 2 ejercicio 9, para cambiar la estrategia de comparación de los alumnos en la colección
+
+        public static void seleccionEstrategia(Iterable c)
+        {
+            Console.WriteLine("Seleccionar estrategia de comparación: 1-DNI  2-Legajo  3-Nombre  4-Promedio");
+            int opcion = int.Parse(Console.ReadLine());
+            switch (opcion)
+            {
+                case 1: // DNI
+                    cambiarEstrategia(c,new CompararPorDNI());
+                    break;
+                case 2: // Legajo
+                    cambiarEstrategia(c, new CompararPorLegajo());
+                    break;
+                case 3: // Nombre
+                    cambiarEstrategia(c, new CompararPorNombre());
+                    break;
+                case 4: // Promedio
+                    cambiarEstrategia(c, new CompararPorPromedio());
+                    break;
+                default:
+                    Console.WriteLine("Solo las opciones validas");
+                    return;
+            }
+        }
 
 
 
+        public static void cambiarEstrategia(Iterable c, IEstrategiaComparacion estrategia)
+        {
+            Iterador it = c.crearIterador();
 
-
-
-
+            while (!it.fin())
+            {
+                Alumno a = (Alumno)it.actual();
+                a.setEstrategia(estrategia);
+                it.siguiente();
+            }
 
 
         }
 
+
+
+
     }
+
+
 }

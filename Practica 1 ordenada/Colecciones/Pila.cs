@@ -8,9 +8,10 @@ using System.Threading.Tasks;
 
 namespace Practica_1_ordenada.Colecciones
 {
-    public class Pila : Coleccionable
+    public class Pila : Coleccionable, Iterable 
     {
         private ArrayList elementos = new ArrayList();
+        private int indice = 0;
 
         public void apilar(Comparable elem) => elementos.Add(elem);
 
@@ -48,5 +49,10 @@ namespace Practica_1_ordenada.Colecciones
                 if (c.sosIgual(e)) return true; //Prestar mucha atencion al detalle de como esta la estrategia porque tengo 2 objetos pero solo uno establesco la estrategia por eso tengo que fijarme en el objeto que tiene la estrategia para comparar
             return false;
         }
+        public Iterador crearIterador()
+        {
+            return new IteradorPila(elementos);
+        }
+
     }
 }

@@ -1,11 +1,13 @@
-﻿using Practica_1_ordenada.Interfaces;
+﻿using Practica_1_ordenada.Entidades;
 using Practica_1_ordenada.Estrategias;  
-using Practica_1_ordenada.Entidades;
+using Practica_1_ordenada.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Practica_1_ordenada.Entidades
 {
@@ -49,6 +51,7 @@ namespace Practica_1_ordenada.Entidades
         {
             estrategia = e;
         }
+        /*
         public override bool sosIgual(Comparable c)
         {
             return estrategia.sosIgual(this, (Alumno)c);
@@ -63,6 +66,31 @@ namespace Practica_1_ordenada.Entidades
         {
             return estrategia.sosMayor(this, (Alumno)c);
         }
+        */
+
+        public override bool sosMenor(Comparable c)
+        {
+            return estrategia.sosMenor(this, (Alumno)c);
+        }
+
+        public override bool sosMayor(Comparable c)
+        {
+            return estrategia.sosMayor(this, (Alumno)c);
+        }
+
+        public override bool sosIgual(Comparable c)
+        {
+            return estrategia.sosIgual(this, (Alumno)c);
+        }
+
+
+
+        public override string ToString()
+        {
+            return $"Nombre: {getNombre()} | DNI: {getDNI()} | Legajo: {legajo} | Promedio: {promedio}";
+        }
+
+
 
     }
 }

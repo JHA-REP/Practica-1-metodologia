@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Practica_1_ordenada.Colecciones
 {
-    public class Cola : Coleccionable
+    public class Cola : Coleccionable, Iterable
     {
         private ArrayList elementos = new ArrayList();
 
@@ -56,6 +56,11 @@ namespace Practica_1_ordenada.Colecciones
                 
             }
             return false;
+        }
+
+        public Iterador crearIterador()
+        {
+            return new IteradorCola(elementos);
         }
     }
 }
